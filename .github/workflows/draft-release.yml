@@ -1,0 +1,100 @@
+# Makes a DRAFT GitHub release from a folder pushed under release_drafts/.
+# It never publishes. Kuruchi presses Publish by hand.
+#
+# Folder layout: release_drafts/<name>/
+#   release.json   {"tag": "v1.23.0", "title": "FFBE Kupo Forge v1.23.0", "action": "draft"}
+#                  action "draft"  = make the draft (an old DRAFT with the same tag is replaced)
+#                  action "delete" = delete the DRAFT with that tag
+#   body.md        release text (draft only)
+#   assets/        files to attach (draft only)
+#   sha256.txt     optional, checked against assets/ before upload
+name: Draft release
+
+on:
+  push:
+    paths:
+      - 'release_drafts/*/release.json'
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: 'Branch that holds the release_drafts folder'
+        required: true
+        default: 'main'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: draft-release
+  cancel-in-progress: false
+
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref || github.ref }}
+
+      - name: Make or delete drafts
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          found=0
+          for cfg in release_drafts/*/release.json; do
+            found=1
+            dir=$(dirname "$cfg")
+            tag=$(jq -r '.tag // empty' "$cfg")
+            title=$(jq -r '.title // empty' "$cfg")
+            act=$(jq -r '.action // "draft"' "$cfg")
+            echo "== $dir: tag=$tag action=$act"
+            if ! [[ "$tag" =~ ^v[0-9A-Za-z._-]+$ ]]; then
+              echo "::error::$dir: bad or missing tag"; exit 1
+            fi
+
+            # Never ship secrets or keys.
+            bad=$(find "$dir" -type f \( -iname '*.pk8' -o -iname '*.crt' -o -iname '*.pem' \
+              -o -iname '*.p12' -o -iname '*.jks' -o -iname '*.keystore' \) -print; \
+              find "$dir" -type d \( -iname keys -o -iname private \) -print)
+            if [ -n "$bad" ]; then
+              echo "::error::$dir: secret files found: $bad"; exit 1
+            fi
+
+            # All releases with this tag (drafts have no git tag yet, so list them).
+            rels=$(gh api "repos/$REPO/releases?per_page=100" \
+              --jq ".[] | select(.tag_name == \"$tag\") | \"\(.id) \(.draft)\"")
+            if echo "$rels" | grep -q ' false$'; then
+              echo "::error::$tag is already PUBLISHED. Not touching it."; exit 1
+            fi
+            # Remove old drafts with this tag (draft only).
+            while read -r id isdraft; do
+              [ -z "${id:-}" ] && continue
+              [ "$isdraft" = "true" ] || continue
+              echo "Deleting old draft $id ($tag)"
+              gh api -X DELETE "repos/$REPO/releases/$id"
+            done <<< "$rels"
+
+            if [ "$act" = "delete" ]; then
+              echo "Draft $tag deleted (if it existed)."; continue
+            fi
+            if [ "$act" != "draft" ]; then
+              echo "::error::$dir: unknown action $act"; exit 1
+            fi
+
+            [ -f "$dir/body.md" ] || { echo "::error::$dir: body.md missing"; exit 1; }
+            files=("$dir"/assets/*)
+            [ ${#files[@]} -gt 0 ] || { echo "::error::$dir: no assets"; exit 1; }
+            if [ -f "$dir/sha256.txt" ]; then
+              (cd "$dir/assets" && sha256sum -c ../sha256.txt)
+            fi
+
+            gh release create "$tag" --repo "$REPO" --draft \
+              --title "${title:-$tag}" --notes-file "$dir/body.md" \
+              --target "${{ github.event.repository.default_branch }}" \
+              "${files[@]}"
+            echo "Draft $tag made with ${#files[@]} files. NOT published."
+          done
+          [ "$found" = 1 ] || echo "No release_drafts/*/release.json found."
