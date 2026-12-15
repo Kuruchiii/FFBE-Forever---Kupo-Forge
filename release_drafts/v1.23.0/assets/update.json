@@ -1,0 +1,35 @@
+{
+ "pkg": "com.ffbeforever.saveedit",
+ "v": "1.23.0",
+ "code": 1497,
+ "sha256": "69e34a899e5ccae01f123747734ddd59c860fec4c98a7be60ddeed9038b75ec7",
+ "size": 15072949,
+ "notes": "FFBE Kupo Forge v1.23.0\n\nDisclaimer: AI-Assisted. FFBE Forever developer is not responsible for fixing bugs caused by this tool. ALWAYS BACK-UP YOUR SAVE\n\nInfo, Instructions, and FAQ: https://github.com/Kuruchiii/FFBE-Forever---Kupo-Forge\n\nIf Kupo Forge seems not to work (button missing, switches do nothing), just tap Install Script again. The game restarts by itself if the script was old.\n\nChangelog:\nNew: Kupo Trials - TAKE ON A NEW SET OF TRIAL FOR A CHANCE TO RECRUIT A BANNER UNIT. For this first trial, take on Warrior of Light, Lenna and Tellah. Enable using the new Manage Trial tab in Kupo App then Install Script. Reward: 20% banner unit copy (10% on Branching; the form is picked by weight, higher awakening = rarer), 20% a stat pot, 10% a stat door, the rest awakening materials. The reward screen shows what you got.\nNew: Remember last option. Switch in the app. When On, the moogle-menu options (Skip results, Battle auto, Repeat, Full Limit, Full Summon, Gambit, Sacred Timeline Checker, speed) come back after a restart or update. Off by default.\n\nFixes:\nFix: Awakening animation no longer freezes at game speed above 1x (speed drops to 1x during the scene, then comes back).\nFix: the trial companion screen is skipped.\nFix: less lag on slow emulators (the app asks the game less often while you play).\nFix: Skip summon no longer freezes when a 10-pull has a NeoVision unit.\n\nNew patches starts Off every launch. Found a bug? Tell us in the Discord channel.\n\nDiscord Channel:\nhttps://discord.com/channels/1568125874983665676/1573891559043104801",
+ "history": [
+  {
+   "v": "1.23.0",
+   "code": 1497,
+   "notes": "FFBE Kupo Forge v1.23.0\n\nDisclaimer: AI-Assisted. FFBE Forever developer is not responsible for fixing bugs caused by this tool. ALWAYS BACK-UP YOUR SAVE\n\nInfo, Instructions, and FAQ: https://github.com/Kuruchiii/FFBE-Forever---Kupo-Forge\n\nIf Kupo Forge seems not to work (button missing, switches do nothing), just tap Install Script again. The game restarts by itself if the script was old.\n\nChangelog:\nNew: Kupo Trials - TAKE ON A NEW SET OF TRIAL FOR A CHANCE TO RECRUIT A BANNER UNIT. For this first trial, take on Warrior of Light, Lenna and Tellah. Enable using the new Manage Trial tab in Kupo App then Install Script. Reward: 20% banner unit copy (10% on Branching; the form is picked by weight, higher awakening = rarer), 20% a stat pot, 10% a stat door, the rest awakening materials. The reward screen shows what you got.\nNew: Remember last option. Switch in the app. When On, the moogle-menu options (Skip results, Battle auto, Repeat, Full Limit, Full Summon, Gambit, Sacred Timeline Checker, speed) come back after a restart or update. Off by default.\n\nFixes:\nFix: Awakening animation no longer freezes at game speed above 1x (speed drops to 1x during the scene, then comes back).\nFix: the trial companion screen is skipped.\nFix: less lag on slow emulators (the app asks the game less often while you play).\nFix: Skip summon no longer freezes when a 10-pull has a NeoVision unit.\n\nNew patches starts Off every launch. Found a bug? Tell us in the Discord channel.\n\nDiscord Channel:\nhttps://discord.com/channels/1568125874983665676/1573891559043104801"
+  },
+  {
+   "v": "1.22.2",
+   "code": 909,
+   "notes": "Big Boss Raid HP: DUE TO THE CONSTANT FIXING OF THE UI ISSUES, THE BIG BOSS'S HP WAS GREATLY REDUCED AND HE HAS A NEW LOOK!\nNo Companions on Raid: NO FRIENDS ALLOWED! Companions are removed from Kupo Trials.\nManage Trials: Manage which Kupo Trials are installed in your game using the new tab. Tap Install Script after you are done managing them.\nArena Checker: BAN BAN BAN! A red crossed-swords picture covers banned units, equipment and materia . Switch in the Moogle menu, starts Off every launch.\nGambit Sort: Drag rows by the 3-line handle to reorder characters.\nGame Patch UI Update\nFix: raid names showing as raw text.\nFix: game returning to the title screen after turning the raid Off."
+  },
+  {
+   "v": "1.22.1",
+   "code": 613,
+   "notes": "Auto update: Fixing pop-up that constantly show for some users."
+  },
+  {
+   "v": "1.22.0",
+   "code": 611,
+   "notes": "New Raid: Big Boss Unleashed (Off by default): HERE'S YOUR CHANCE TO GET BACK ON THE BIG BOSS! WATCHOUT! UNITS NOT IN THE SACRED TIMELINE WILL BE BANNED! Turn on \"New Raid\" in Game Patch, tap Install Script and restart the game, then open the Big Boss banner in the Event tab. Every clear pays 5,000 Lapis, plus Gil, Unit EXP, Rank EXP and items. You can clear it again and again. Turn the switch Off and Install Script to put the game back as it was. IF YOU ENCOUNTER WEIRD TEXT ERROR, RESTART THE GAME.\nRank EXP multiplier: safer. It runs inside the game and the Rewards popup shows its status. Every real rank-up pays 100 Lapis.\nSave Editor, Rank tab: Set your rank from 1 to 350. Setting the rank here gives no rank-up Lapis.\nSummon toggles (Summon and Vision group, Off by default): Skip summon animation, Skip New Summons Animations, Skip Vision summon, Skip New Visions, Skip Vision card level-up. Tap Install Script and restart the game after changing them.\nSave Editor: Import and Export (with its log) are now one thin collapsible bar on every tab.\nApp updater: The update window now shows what is new for every version you skipped, newest first, with a scrollable list."
+  },
+  {
+   "v": "1.21.0",
+   "code": 430,
+   "notes": "Add Visions: Add vision cards with a count and a max level, and level all owned cards to max.\nSort: TMR and Equipment lists can be sorted by Name, HP, MP, ATK, MAG, DEF or SPR, ascending or descending.\nApp updater: Now checks for updates when the app opens (at most once every hour). You can turn it off in Game Patch, App update.\nExport Kupo log: Keeps up to 1000 lines, and the sync folder keeps your 5 newest logs.\nOld script warning: If the game is running an older script than the app, you get a message: tap Install Script, then restart the game.\nSummons: Set SP and Max level now work on the summons you tick (new Tick all / Untick all). Set SP respects the SP you already spent on a board. The whole list is shown and the tab scrolls.\nTMR Farm: stops with a clear message on exploration stages (the map screen), instead of sitting there.\nTMR Farm: waits for the home screen to settle before the first start, so a pop-up no longer crashes the start."
+  }
+ ]
+}
