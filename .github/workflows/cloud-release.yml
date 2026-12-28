@@ -1,0 +1,31 @@
+# Release without the PC. Runs only when cloud_release/go.txt is pushed to this branch.
+# go.txt: "selftest", "app" (makes a hidden DRAFT, Kuruchi taps Publish) or "pack" (swaps the live trial pack).
+name: Cloud release
+on:
+  push:
+    branches: ['claude/project-thread-62327a']
+    paths: ['cloud_release/go.txt']
+permissions:
+  contents: write
+concurrency:
+  group: cloud-release
+  cancel-in-progress: false
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Do what go.txt says
+        run: |
+          set -euo pipefail
+          [ -f cloud_release/go.txt ] || { echo "No go.txt, nothing to do."; exit 0; }
+          act=$(tr -d '[:space:]' < cloud_release/go.txt)
+          case "$act" in
+            selftest) python3 cloud_release/selftest.py ;;
+            app|pack) python3 cloud_release/release.py run "$act" "cloud_release/$act" ;;
+            *) echo "::error::unknown action $act"; exit 1 ;;
+          esac
