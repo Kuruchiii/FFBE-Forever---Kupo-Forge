@@ -75,6 +75,10 @@ try:
     old = make('pack_old', 'pack', 10)
     sh('gh', 'release', 'create', 'zz-cloud-test-pack', '-R', REPO, '--draft', '--title', 'Hidden test, ignore',
        '--notes', 'dummy', *[old + '/' + f for f in os.listdir(old) if f != 'text.md'])
+    for _ in range(15):  # GitHub's list can lag a few seconds behind a new draft
+        if any(r['tag_name'].endswith('pack') for r in drafts()):
+            break
+        time.sleep(2)
     run('run', 'pack', make('pack_fault', 'pack', 11), 'old index put back', KUPO_TEST_FAIL='1')
     sh('gh', 'release', 'download', 'zz-cloud-test-pack', '-R', REPO, '-D', W + '/back', '-p', 'trials_index.*')
     for f in ('trials_index.json', 'trials_index.sig'):
