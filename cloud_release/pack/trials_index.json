@@ -1,0 +1,55 @@
+{
+ "pkg": "com.ffbeforever.saveedit",
+ "key": "k1",
+ "v": 2410,
+ "min": 2254,
+ "zip": "kupo_trials_v2410.zip",
+ "size": 2409638,
+ "sha": "ac4c0c7eb144d5d2a7dffbcf6e34e97ac4a91640f0738e190e2eca0d8f97aea2",
+ "bin": "d7e27e61c78b49f2c5eeeffb5296d09c60459335081434419b422628736c92ea",
+ "expiry": 1808183014,
+ "trials": [
+  {
+   "key": "pika",
+   "title": "Big Boss Raid",
+   "rel": "",
+   "note": "",
+   "min": 0
+  },
+  {
+   "key": "bnparty",
+   "title": "Vol. 1 (Lenna, Warrior of Light, Tellah)",
+   "rel": "2016-08-05",
+   "note": "",
+   "min": 0
+  },
+  {
+   "key": "bnparty2",
+   "title": "Vol. 2 (Amarant, Garnet, Freya, Lani)",
+   "rel": "2016-08-26",
+   "note": "",
+   "min": 0
+  },
+  {
+   "key": "bnparty3",
+   "title": "Vol. 3 (Leo, Terra, Celes, Locke)",
+   "rel": "2016-09-02",
+   "note": "",
+   "min": 0
+  },
+  {
+   "key": "bnparty4",
+   "title": "Vol. 4 (Fencer, Juggler, Thief)",
+   "rel": "2016-09-09",
+   "note": "",
+   "min": 0
+  },
+  {
+   "key": "bnparty6",
+   "title": "Vol. 5 (Ludmille, Lightning, Charlotte)",
+   "rel": "2016-09-23",
+   "note": "",
+   "min": 0
+  }
+ ]
+}
